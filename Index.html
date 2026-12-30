@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Text Toolkit</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f5f9;
+  color: #222;
+  max-width: 750px;
+  margin: 40px auto;
+  padding: 20px;
+}
+.container {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px #ddd;
+}
+textarea {
+  width: 100%;
+  height: 180px;
+  box-sizing: border-box;
+  padding: 15px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 16px;
+}
+.stats {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+.stat {
+  background: #eef0ff;
+  padding: 15px;
+  border-radius: 10px;
+  flex: 1;
+  text-align: center;
+}
+button {
+  padding: 12px;
+  margin: 5px 3px;
+  border: 0;
+  border-radius: 8px;
+  background: #5546d8;
+  color: white;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Smart Text Toolkit</h1>
+<p>A free tool to analyze and improve your text.</p>
+
+<textarea id="text" placeholder="Write or paste your text here..."></textarea>
+
+<div class="stats">
+<div class="stat">Words: <b id="words">0</b></div>
+<div class="stat">Characters: <b id="chars">0</b></div>
+<div class="stat">Reading time: <b id="time">0 min</b></div>
+</div>
+
+<button onclick="convert('upper')">UPPERCASE</button>
+<button onclick="convert('lower')">lowercase</button>
+<button onclick="clean()">Remove extra spaces</button>
+<button onclick="copyText()">Copy text</button>
+<button onclick="clearText()">Clear</button>
+</div>
+
+<script>
+const input = document.getElementById("text");
+
+function update() {
+  const value = input.value;
+  const words = value.trim()
+    ? value.trim().split(/\s+/).length : 0;
+
+  document.getElementById("words").textContent = words;
+  document.getElementById("chars").textContent = value.length;
+  document.getElementById("time").textContent =
+    words ? Math.ceil(words / 200) + " min" : "0 min";
+}
+
+function convert(type) {
+  input.value = type === "upper"
+    ? input.value.toUpperCase()
+    : input.value.toLowerCase();
+  update();
+}
+
+function clean() {
+  input.value = input.value.trim().replace(/\s+/g, " ");
+  update();
+}
+
+function copyText() {
+  navigator.clipboard.writeText(input.value);
+}
+
+function clearText() {
+  input.value = "";
+  update();
+}
+
+input.addEventListener("input", update);
+</script>
+</body>
+</html>
