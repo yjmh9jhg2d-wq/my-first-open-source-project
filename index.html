@@ -4,111 +4,264 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TextForge</title>
+<meta name="description" content="TextForge is a free online text productivity toolkit.">
+<title>TextForge — Write Smarter</title>
+
 <style>
-body {
-  font-family: Arial, sans-serif;
-  background: #f4f5f9;
-  color: #222;
-  max-width: 750px;
-  margin: 40px auto;
-  padding: 20px;
+:root {
+  --bg: #f5f6fb;
+  --surface: #ffffff;
+  --text: #202238;
+  --muted: #777b91;
+  --border: #e8e9f1;
+  --accent: #7055e8;
+  --soft: #f0edff;
 }
-.container {
-  background: white;
+body.dark {
+  --bg: #11121b;
+  --surface: #1c1e2b;
+  --text: #f5f5fa;
+  --muted: #a3a5b7;
+  --border: #303244;
+  --soft: #29243f;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: .25s;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px max(calc((100% - 1000px)/2), 22px);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.logo { font-size: 23px; font-weight: 800; }
+.logo span { color: var(--accent); }
+.theme {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+main {
+  max-width: 1000px;
+  margin: 55px auto;
+  padding: 0 20px;
+}
+.hero { text-align: center; margin-bottom: 35px; }
+.hero h1 { font-size: clamp(34px, 6vw, 52px); margin: 0 0 12px; }
+.hero h1 span { color: var(--accent); }
+.hero p { color: var(--muted); line-height: 1.6; }
+.panel {
+  background: var(--surface);
   padding: 25px;
-  border-radius: 15px;
-  box-shadow: 0 4px 20px #ddd;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 10px 35px rgba(30,25,70,.05);
 }
 textarea {
   width: 100%;
-  height: 180px;
-  box-sizing: border-box;
-  padding: 15px;
-  border: 1px solid #ccc;
-  border-radius: 10px;
+  min-height: 230px;
+  resize: vertical;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
   font-size: 16px;
+  line-height: 1.7;
+  outline: none;
 }
+textarea:focus { border-color: var(--accent); }
 .stats {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
   gap: 12px;
-  flex-wrap: wrap;
   margin: 20px 0;
 }
 .stat {
-  background: #eef0ff;
-  padding: 15px;
-  border-radius: 10px;
-  flex: 1;
+  background: var(--soft);
+  padding: 17px 10px;
+  border-radius: 12px;
   text-align: center;
 }
-button {
-  padding: 12px;
-  margin: 5px 3px;
+.stat strong {
+  display: block;
+  font-size: 25px;
+  color: var(--accent);
+  margin-bottom: 5px;
+}
+.stat small { color: var(--muted); }
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+button.action {
   border: 0;
-  border-radius: 8px;
-  background: #5546d8;
-  color: white;
+  border-radius: 9px;
+  padding: 12px 16px;
+  font-weight: 600;
+  background: var(--soft);
+  color: var(--text);
   cursor: pointer;
+}
+button.action:hover { filter: brightness(.94); }
+button.primary {
+  background: var(--accent);
+  color: white;
+}
+#message {
+  color: var(--accent);
+  font-size: 13px;
+  min-height: 18px;
+  margin-top: 15px;
+}
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 30px 15px;
+  font-size: 13px;
+}
+@media(max-width:600px) {
+  main { margin: 35px auto; }
+  .panel { padding: 15px; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  button.action { flex: 1 1 42%; }
 }
 </style>
 </head>
+
 <body>
-<div class="container">
-<h1>TextForge</h1>
-<p>Write smarter. Create better.</p>
+<header>
+  <div class="logo">Text<span>Forge.</span></div>
+  <button class="theme" id="themeButton">🌙 Dark mode</button>
+</header>
 
-<textarea id="text" placeholder="Write or paste your text here..."></textarea>
+<main>
+  <section class="hero">
+    <h1>Write <span>smarter.</span><br>Create better.</h1>
+    <p>Your free all-in-one text productivity toolkit.</p>
+  </section>
 
-<div class="stats">
-<div class="stat">Words: <b id="words">0</b></div>
-<div class="stat">Characters: <b id="chars">0</b></div>
-<div class="stat">Reading time: <b id="time">0 min</b></div>
-</div>
+  <section class="panel">
+    <textarea id="editor" placeholder="Start writing or paste your text here..."></textarea>
 
-<button onclick="convert('upper')">UPPERCASE</button>
-<button onclick="convert('lower')">lowercase</button>
-<button onclick="clean()">Remove extra spaces</button>
-<button onclick="copyText()">Copy text</button>
-<button onclick="clearText()">Clear</button>
-</div>
+    <div class="stats">
+      <div class="stat"><strong id="words">0</strong><small>Words</small></div>
+      <div class="stat"><strong id="chars">0</strong><small>Characters</small></div>
+      <div class="stat"><strong id="sentences">0</strong><small>Sentences</small></div>
+      <div class="stat"><strong id="reading">0 min</strong><small>Reading time</small></div>
+    </div>
+
+    <div class="actions">
+      <button class="action primary" id="upper">UPPERCASE</button>
+      <button class="action" id="lower">lowercase</button>
+      <button class="action" id="clean">Clean spaces</button>
+      <button class="action" id="copy">Copy text</button>
+      <button class="action" id="download">Download TXT</button>
+      <button class="action" id="clear">Clear all</button>
+    </div>
+    <div id="message" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer>
+  TextForge © 2026 · Free & Open Source · Made for better writing.
+</footer>
 
 <script>
-const input = document.getElementById("text");
+const editor = document.getElementById("editor");
+const message = document.getElementById("message");
 
 function update() {
-  const value = input.value;
-  const words = value.trim()
-    ? value.trim().split(/\s+/).length : 0;
+  const text = editor.value;
+  const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+  const sentences = text.trim()
+    ? (text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [])
+        .filter(s => s.trim()).length : 0;
 
   document.getElementById("words").textContent = words;
-  document.getElementById("chars").textContent = value.length;
-  document.getElementById("time").textContent =
+  document.getElementById("chars").textContent = text.length;
+  document.getElementById("sentences").textContent = sentences;
+  document.getElementById("reading").textContent =
     words ? Math.ceil(words / 200) + " min" : "0 min";
 }
 
-function convert(type) {
-  input.value = type === "upper"
-    ? input.value.toUpperCase()
-    : input.value.toLowerCase();
+function notify(text) {
+  message.textContent = text;
+}
+
+editor.addEventListener("input", update);
+
+document.getElementById("upper").onclick = () => {
+  editor.value = editor.value.toUpperCase();
   update();
-}
+  notify("Converted to uppercase.");
+};
 
-function clean() {
-  input.value = input.value.trim().replace(/\s+/g, " ");
+document.getElementById("lower").onclick = () => {
+  editor.value = editor.value.toLowerCase();
   update();
-}
+  notify("Converted to lowercase.");
+};
 
-function copyText() {
-  navigator.clipboard.writeText(input.value);
-}
-
-function clearText() {
-  input.value = "";
+document.getElementById("clean").onclick = () => {
+  editor.value = editor.value.trim().replace(/\s+/g, " ");
   update();
+  notify("Extra spaces removed.");
+};
+
+document.getElementById("copy").onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(editor.value);
+    notify("Text copied successfully!");
+  } catch {
+    editor.select();
+    notify("Select the text and copy it manually.");
+  }
+};
+
+document.getElementById("download").onclick = () => {
+  const blob = new Blob([editor.value], {type: "text/plain"});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "textforge-document.txt";
+  link.click();
+  URL.revokeObjectURL(url);
+  notify("Your text file is ready.");
+};
+
+document.getElementById("clear").onclick = () => {
+  editor.value = "";
+  update();
+  notify("Text cleared.");
+};
+
+document.getElementById("themeButton").onclick = () => {
+  document.body.classList.toggle("dark");
+  const dark = document.body.classList.contains("dark");
+  document.getElementById("themeButton").textContent =
+    dark ? "☀️ Light mode" : "🌙 Dark mode";
+  localStorage.setItem("textforge-theme", dark ? "dark" : "light");
+};
+
+if (localStorage.getItem("textforge-theme") === "dark") {
+  document.body.classList.add("dark");
+  document.getElementById("themeButton").textContent = "☀️ Light mode";
 }
 
-input.addEventListener("input", update);
+update();
 </script>
 </body>
 </html>
